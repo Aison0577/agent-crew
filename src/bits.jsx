@@ -1,0 +1,10 @@
+import React from 'react'; import names from './crew.json';
+export const LABEL = { working: 'Working', waiting: 'Needs you', idle: 'Your turn', done: 'Done', stopped: 'Stopped' };
+export const nameOf = a => names[a.face] || 'Agent';
+export const Pic = ({ face }) => <img src={`./crew/${face ?? 0}.webp`} alt="" draggable="false" />;
+export const State = ({ s, children }) => <em className={`st ${s}`}><i />{children || LABEL[s]}</em>;
+export const short = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(n);
+export const clock = t => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+export const span = ms => { const s = Math.max(0, Math.round(ms / 1000)), m = Math.floor(s / 60), h = Math.floor(m / 60); return h ? `${h}h ${m % 60}m` : m ? `${m}m ${s % 60}s` : `${s}s`; };
+export const model = m => { const x = /(opus|sonnet|haiku|fable)/i.exec(m || ''); return x ? x[1][0].toUpperCase() + x[1].slice(1).toLowerCase() : m || 'Unknown'; };
+export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
