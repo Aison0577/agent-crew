@@ -16,7 +16,7 @@ test('shows who is working, waiting, idle and done', () => {
 test('counts each reply once and leaves out cache reads', () => { const [, e] = demo(); assert.equal(by(e.snapshot(), 'b1').tokensToday, 4 * 3400); });
 test('active agents get different faces, and keep them after a restart', () => {
   const crewFile = path.join(tmp(), 'crew.json'), [d, e] = demo({ crewFile }), a = e.snapshot().agents, act = a.filter(x => ['working', 'waiting', 'idle'].includes(x.status));
-  assert.equal(new Set(act.map(x => x.face)).size, act.length); assert.ok(a.every(x => x.face > 0));
+  assert.equal(new Set(act.map(x => x.face)).size, act.length); assert.equal(new Set(a.map(x => x.face)).size, a.length); assert.ok(a.every(x => x.face > 0));
   const b = new Engine(d, { crewFile, now: e.now, isAlive: () => true }).snapshot().agents; for (const x of a) assert.equal(b.find(y => y.id === x.id).face, x.face);
 });
 test('closed sessions leave the live board, and their open agents count as stopped', () => {

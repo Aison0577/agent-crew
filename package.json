@@ -1,7 +1,7 @@
 {
   "name": "agent-crew",
   "productName": "Agent Crew",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "See what your Claude Code agents are doing, live, as a crew of 3D characters.",
   "author": "Aison0577",
   "license": "MIT",
@@ -38,6 +38,7 @@
     }
   },
   "devDependencies": {
+    "@fontsource-variable/space-grotesk": "^6.0.0",
     "@vitejs/plugin-react": "^6.4.0",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",

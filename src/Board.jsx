@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'; import { Pic, State, nameOf, plural, short } from './bits.jsx';
-const COL = 254, GAP = 46, LEAD = 236, SUB = 206, MAXDONE = 3, HUES = ['#0f766e', '#7c3aed', '#db2777', '#2563eb', '#b45309', '#4d7c0f', '#be123c', '#0e7490'];
+const COL = 272, GAP = 46, LEAD = 254, SUB = 224, MAXDONE = 3, HUES = ['#0f766e', '#7c3aed', '#db2777', '#2563eb', '#b45309', '#4d7c0f', '#be123c', '#0e7490'];
 const hues = names => { const used = new Set(), out = {}; for (const s of [...names].sort()) { let i = [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % HUES.length; for (let k = 0; used.has(i) && k < HUES.length; k++) i = (i + 1) % HUES.length; used.add(i); out[s] = HUES[i]; } return out; };
 const live = a => a.status === 'working' || a.status === 'waiting';
 

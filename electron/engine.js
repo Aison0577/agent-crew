@@ -52,7 +52,7 @@ export class Engine {
   }
   face(id, busy) {
     if (this.faces[id] === undefined) {
-      const n = Array(CREW).fill(0); for (const b of busy) if (this.faces[b] !== undefined) n[this.faces[b]]++;
+      const n = Array(CREW).fill(0); for (const [b, weight] of busy) if (this.faces[b] !== undefined) n[this.faces[b]] += weight;
       let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
       const min = Math.min(...n.slice(1)), free = n.map((v, i) => i).filter(i => i && n[i] === min);
       this.faces[id] = free[h % free.length]; this.facesDirty = true;
@@ -89,7 +89,7 @@ export class Engine {
     if (now - this.scanAt > 4000) { this.scan(); this.scanAt = now; }
     const live = this.live();
     if ([...live.keys()].some(id => !this.files.has(id))) this.scan();
-    const agents = [], used = new Set();
+    const agents = [], used = new Map(), weigh = a => used.set(a.id, a.state[0] === 'done' || a.state[0] === 'stopped' ? 1 : 1000);
     for (const [sid, file] of this.files) {
       const s = live.get(sid), subs = this.subsFor(sid, file, !!s, now);
       const recent = mtime(file) >= mid; if (!s && !recent) continue;
@@ -104,8 +104,8 @@ export class Engine {
       }
     }
     const rows = agents.map(([a, st]) => { a.state = st(); return a; });
-    for (const a of rows) if (['working', 'waiting', 'idle'].includes(a.state[0]) && this.faces[a.id] !== undefined) used.add(a.id);
-    for (const a of rows) { a.face = this.face(a.id, used); if (a.state[0] !== 'done' && a.state[0] !== 'stopped') used.add(a.id); }
+    for (const a of rows) if (this.faces[a.id] !== undefined) weigh(a);
+    for (const a of rows) { a.face = this.face(a.id, used); weigh(a); }
     this.saveFaces();
     const out = rows.map(a => this.row(a, a.state, today)), hours = Array(24).fill(0);
     for (const a of rows) a.facts.days[today]?.hours.forEach((n, i) => { hours[i] += n; });
