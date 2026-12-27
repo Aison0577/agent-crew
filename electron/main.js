@@ -10,7 +10,7 @@ function start() {
   worker.on('error', e => { console.error('tracker stopped:', e.message); for (const ok of waiting.values()) ok(null); waiting.clear(); setTimeout(start, 2000); });
 }
 function open() {
-  win = new BrowserWindow({ width: 1440, height: 920, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#1d2431', title: 'Agent Crew', titleBarStyle: 'hidden', titleBarOverlay: { color: '#00000000', symbolColor: '#c3cad6', height: 46 },
+  win = new BrowserWindow({ width: 1440, height: 920, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#1d2431', title: 'Agent Crew', titleBarStyle: 'hidden', titleBarOverlay: { color: '#00000000', symbolColor: '#c3cad6', height: 40 },
     webPreferences: { preload: path.join(here, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false } });
   win.removeMenu(); win.once('ready-to-show', () => win.show());
   win.webContents.setWindowOpenHandler(({ url }) => { if (url.startsWith('https://')) shell.openExternal(url); return { action: 'deny' }; });

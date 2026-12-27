@@ -1,7 +1,7 @@
 {
   "name": "agent-crew",
   "productName": "Agent Crew",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "See what your Claude Code agents are doing, live, as a crew of 3D characters.",
   "author": "Aison0577",
   "license": "MIT",
